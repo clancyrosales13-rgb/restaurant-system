@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Pink Restaurant POS</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+background:#ffe6f2;
+}
+
+.sidebar{
+width:220px;
+height:100vh;
+background:#ff2e93;
+position:fixed;
+padding:20px;
+color:white;
+}
+
+.sidebar button{
+width:100%;
+padding:12px;
+margin:6px 0;
+border:none;
+border-radius:8px;
+background:#ff66b2;
+color:white;
+cursor:pointer;
+}
+
+.sidebar button:hover{
+background:#ff1493;
+}
+
+.main{
+margin-left:240px;
+padding:20px;
+}
+
+.card{
+background:white;
+padding:20px;
+margin:10px 0;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+.menu-btn{
+padding:10px;
+margin:5px;
+background:#ff66b2;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+}
+
+input{
+padding:8px;
+margin:5px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- LOGIN PAGE -->
+
+<div id="login">
+
+<div class="card" style="width:300px;margin:120px auto;text-align:center;">
+
+<h2>Restaurant Login</h2>
+
+<input id="user" placeholder="Username"><br>
+<input id="pass" type="password" placeholder="Password"><br>
+
+<button onclick="login()">Login</button>
+
+</div>
+
+</div>
+
+
+<!-- SYSTEM -->
+
+<div id="system" style="display:none">
+
+<div class="sidebar">
+
+<h2>Restaurant</h2>
+
+<button onclick="showPage('dashboard')">Dashboard</button>
+<button onclick="showPage('pos')">POS</button>
+<button onclick="showPage('menu')">Menu</button>
+<button onclick="showPage('inventory')">Inventory</button>
+<button onclick="showPage('orders')">Orders</button>
+<button onclick="showPage('reports')">Reports</button>
+
+</div>
+
+
+<div class="main">
+
+<!-- DASHBOARD -->
+
+<div id="dashboard" class="page">
+
+<div class="card">
+<h3>Total Sales Today</h3>
+₱8200
+</div>
+
+<div class="card">
+<h3>Orders Today</h3>
+55
+</div>
+
+<div class="card">
+<h3>Menu Items</h3>
+10
+</div>
+
+<div class="card">
+<h3>Low Stock</h3>
+2
+</div>
+
+</div>
+
+
+<!-- POS -->
+
+<div id="pos" class="page" style="display:none">
+
+<h2>POS System</h2>
+
+<button class="menu-btn" onclick="addItem('Burger',120)">Burger ₱120</button>
+<button class="menu-btn" onclick="addItem('Fries',80)">Fries ₱80</button>
+<button class="menu-btn" onclick="addItem('Coke',50)">Coke ₱50</button>
+
+<h3>Cart</h3>
+
+<ul id="cart"></ul>
+
+<h3>Total: ₱<span id="total">0</span></h3>
+
+Payment:
+<input id="payment">
+
+<button onclick="checkout()">Pay</button>
+
+<h3 id="change"></h3>
+
+</div>
+
+
+<!-- MENU -->
+
+<div id="menu" class="page" style="display:none">
+
+<h2>Menu Management</h2>
+
+<input id="foodname" placeholder="Food Name">
+<input id="foodprice" placeholder="Price">
+
+<button onclick="addMenu()">Add Item</button>
+
+<ul id="menulist"></ul>
+
+</div>
+
+
+<!-- INVENTORY -->
+
+<div id="inventory" class="page" style="display:none">
+
+<h2>Inventory</h2>
+
+<table border="1" cellpadding="10">
+
+<tr>
+<th>Item</th>
+<th>Stock</th>
+</tr>
+
+<tr>
+<td>Burger Bun</td>
+<td>50</td>
+</tr>
+
+<tr>
+<td>Fries Pack</td>
+<td>5 (LOW)</td>
+</tr>
+
+</table>
+
+</div>
+
+
+<!-- ORDERS -->
+
+<div id="orders" class="page" style="display:none">
+
+<h2>Orders</h2>
+
+<ul id="orderlist"></ul>
+
+</div>
+
+
+<!-- REPORTS -->
+
+<div id="reports" class="page" style="display:none">
+
+<h2>Sales Report</h2>
+
+<div class="card">
+
+Daily Sales: ₱7200  
+Orders: 64  
+Best Seller: Burger
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<script>
+
+/* LOGIN */
+
+function login(){
+
+let u=document.getElementById("user").value
+let p=document.getElementById("pass").value
+
+if(u=="admin" && p=="admin123"){
+document.getElementById("login").style.display="none"
+document.getElementById("system").style.display="block"
+}
+else{
+alert("Invalid Login")
+}
+
+}
+
+
+/* PAGE SWITCH */
+
+function showPage(page){
+
+let pages=document.querySelectorAll(".page")
+
+pages.forEach(p=>p.style.display="none")
+
+document.getElementById(page).style.display="block"
+
+}
+
+
+/* POS */
+
+let total=0
+
+function addItem(name,price){
+
+let cart=document.getElementById("cart")
+
+let li=document.createElement("li")
+
+li.innerText=name+" ₱"+price
+
+cart.appendChild(li)
+
+total+=price
+
+document.getElementById("total").innerText=total
+
+}
+
+
+/* CHECKOUT */
+
+function checkout(){
+
+let payment=document.getElementById("payment").value
+
+let change=payment-total
+
+document.getElementById("change").innerText="Change: ₱"+change
+
+let order=document.createElement("li")
+
+order.innerText="Order ₱"+total
+
+document.getElementById("orderlist").appendChild(order)
+
+total=0
+
+document.getElementById("cart").innerHTML=""
+
+document.getElementById("total").innerText="0"
+
+}
+
+
+/* MENU MANAGEMENT */
+
+function addMenu(){
+
+let name=document.getElementById("foodname").value
+let price=document.getElementById("foodprice").value
+
+let li=document.createElement("li")
+
+li.innerText=name+" ₱"+price
+
+document.getElementById("menulist").appendChild(li)
+
+}
+
+</script>
+
+</body>
+</html>
